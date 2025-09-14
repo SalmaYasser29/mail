@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CS50 Mail{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'mail/styles.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% if user.is_authenticated %}
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>MailBox</h2>
+      <!-- Toggle button inside sidebar header -->
+      <button id="sidebar-toggle-header" class="hamburger sidebar-toggle">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    <ul class="sidebar-menu">
+      <li data-mailbox="inbox" class="active"><i class="fa fa-inbox"></i> Inbox</li>
+      <li data-mailbox="sent"><i class="fa fa-paper-plane"></i> Sent</li>
+      <li data-mailbox="archive"><i class="fa fa-archive"></i> Archive</li>
+      <li id="compose-btn"><i class="fa fa-pencil"></i> Compose</li>
+      <li onclick="window.location.href=`{% url 'logout' %}`"><i class="fa fa-sign-out-alt"></i> Logout</li>
+    </ul>
+  </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <div class="main-content">
+    {% if user.is_authenticated %}
+    <!-- Header in Main Content -->
+    <header class="main-header">
+      <button id="sidebar-toggle-main" class="hamburger sidebar-toggle">
+        <i class="fa fa-bars"></i>
+      </button>
+      <div class="user-info">
+        <span>{{ user.email }}</span>
+      </div>
+    </header>
+    {% endif %}
+    
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="{% static 'mail/inbox.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
